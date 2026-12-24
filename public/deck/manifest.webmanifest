@@ -1,0 +1,33 @@
+{
+  "id": "/deck",
+  "name": "Cue — Control Deck",
+  "short_name": "Cue",
+  "description": "Turn an old phone or tablet into a control deck: four-stem mixer, macro pads, scenes, lamps and widgets.",
+  "start_url": "/deck",
+  "scope": "/deck",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141312",
+  "theme_color": "#141312",
+  "categories": ["music", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/cue-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cue-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/cue-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
