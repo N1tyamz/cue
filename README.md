@@ -1,48 +1,120 @@
 <div align="center">
-  <img src=".github/assets/hero.svg" alt="Cue — turn your old Android into a desktop control deck" width="100%" />
+  <img src="docs/assets/banner.svg" alt="Animated Cue banner — the Cue wordmark beside a studio mixer with moving faders, live level meters and an equalizer. Text: 'Turn the phone in your drawer into a desktop control deck — a four-stem mixer, macro pads, scenes, lamps and widgets that runs live in the browser.'" width="100%" />
 </div>
 
 <div align="center">
 
-[![GitHub stars](https://img.shields.io/github/stars/N1tyamz/cue?style=for-the-badge&labelColor=141312&color=d3261b&logo=github&logoColor=f4f0e8)](https://github.com/N1tyamz/cue/stargazers)
-[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-1f9d57?style=for-the-badge&labelColor=141312)](LICENSE)
-[![Next.js 16](https://img.shields.io/badge/NEXT.JS-16-1b1917?style=for-the-badge&labelColor=141312&logo=nextdotjs&logoColor=f4f0e8)](https://nextjs.org)
-[![Runs in your browser](https://img.shields.io/badge/RUNS-IN%20YOUR%20BROWSER-b07a22?style=for-the-badge&labelColor=141312)](https://github.com/N1tyamz/cue)
+[![GitHub stars](https://img.shields.io/github/stars/N1tyamz/cue?style=for-the-badge&labelColor=141312&color=d3261b&logo=github&logoColor=f4f0e8&cacheSeconds=3600)](https://github.com/N1tyamz/cue/stargazers)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-2ecf78?style=for-the-badge&labelColor=141312)](LICENSE)
+[![Next.js 16](https://img.shields.io/badge/NEXT.JS-16-f4f0e8?style=for-the-badge&labelColor=141312&logo=nextdotjs&logoColor=f4f0e8)](https://nextjs.org)
+[![Runs in your browser](https://img.shields.io/badge/RUNS%20IN%20YOUR%20BROWSER-f4c170?style=for-the-badge&labelColor=141312)](https://github.com/N1tyamz/cue)
 [![No account](https://img.shields.io/badge/ACCOUNT-NONE-96938c?style=for-the-badge&labelColor=141312)](https://github.com/N1tyamz/cue)
-[![PRs welcome](https://img.shields.io/badge/PRS-WELCOME-b07a22?style=for-the-badge&labelColor=141312)](https://github.com/N1tyamz/cue/issues)
+[![PRs welcome](https://img.shields.io/badge/PRS-WELCOME-d3261b?style=for-the-badge&labelColor=141312)](https://github.com/N1tyamz/cue/issues)
 
 </div>
 
 <div align="center">
-  <h3>Your old Android deserves a better job.</h3>
-  <p>Cue turns the phone or tablet in your drawer into a desktop control deck —<br />
-  a four-stem mixer, macro pads, scenes, lamps and widgets that run live in the browser.</p>
-  <p><a href="https://github.com/N1tyamz/cue"><strong>github.com/N1tyamz/cue</strong></a></p>
+
+[**The deck**](#the-deck-live) · [**The site**](#the-site) · [**Features**](#whats-on-the-deck) · [**How it works**](#three-steps-about-a-minute) · [**Pairing**](#pairing-in-one-picture) · [**Run locally**](#run-it-locally)
+
 </div>
 
-<img src=".github/assets/spectrum.svg" alt="" width="100%" />
+<div align="center">
+
+### Your old Android deserves a better job.
+
+Cue turns the phone or tablet in your drawer into a **desktop control deck** —<br />
+a four-stem mixer, macro pads, scenes, lamps and widgets that run live in the browser.
+
+**Open source · MIT licensed · No account · No cloud · No telemetry**
+
+</div>
+
+<img src="docs/assets/spectrum.svg" alt="" width="100%" />
 
 ## The deck, live
 
 <p align="center">
-  <img src="docs/screenshots/deck-home.png" alt="Cue home screen with a live clock, now-playing card, weather, timer and lamp widgets" width="49%" />
-  <img src="docs/screenshots/deck-mixer.png" alt="Cue studio mixer with five multitouch faders labelled Vox, Drums, Bass, Synth and Master" width="49%" />
+  <img src="docs/screenshots/deck-home.png" alt="Cue home screen: a live clock, Focus, Studio and Night scenes, a now-playing card for 'The Swan and the Moon', plus weather, timer and lamps widgets." width="49%" />
+  <img src="docs/screenshots/deck-mixer.png" alt="Cue studio mixer: five multitouch faders labelled Vox, Drums, Bass, Synth and Master with live level meters." width="49%" />
 </p>
 <p align="center">
-  <img src="docs/screenshots/deck-pads.png" alt="Cue macro pads on a phone: Talk, Mute, Lamps, Music, Scene and Reset mix" width="300" />
+  <sub><b>Deck</b> — clock, scenes and now playing &nbsp;·&nbsp; <b>Mixer</b> — four synthesized stems and a master bus</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/deck-widgets.png" alt="Cue widgets screen: weather for your city from Open-Meteo, a countdown timer, a stopwatch and a lamp brightness control." width="49%" />
+  <img src="docs/screenshots/deck-pair.png" alt="Cue pairing sheet: a QR code and six-character room code that turn an old phone into a remote for the main deck." width="49%" />
+</p>
+<p align="center">
+  <sub><b>Widgets</b> — weather, timer, stopwatch and lamps &nbsp;·&nbsp; <b>Pairing</b> — scan a QR code or type a room code</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/deck-pads.png" alt="Cue macro pads on a phone: Talk, Mute, Lamps, Music, Scene and Reset mix." width="280" />
+</p>
+<p align="center">
+  <sub><b>Pads</b> — Talk, Mute, Lamps, Music, Scene and Reset mix, sized for one thumb</sub>
 </p>
 
 No install, no sign-in. Open the deck on any screen — the phone in your drawer becomes the hardware.
 
-## What&apos;s in the box
+## The site
 
-- **A real four-stem mixer.** Vox, Drums, Bass and Synth are synthesized on-device with the Web Audio API, each with a multitouch fader, a live RMS level meter, and a shared master bus. Detent haptics buzz in your palm on Android.
-- **Macro pads that do something.** Hold **Talk** to duck the master to 22%, **Mute** the bus, cycle **Lamps**, pause **Music**, step through **Scenes**, or **Reset mix** with one thumb.
-- **Scenes.** Focus, Studio and Night presets snap every fader, the master level and the lamp glow to a useful mix in one tap.
-- **Widgets that pull their weight.** A live clock, weather for your city from Open-Meteo, a countdown timer, a stopwatch, and lamps that warm the glow behind the whole deck.
-- **Multi-screen pairing.** Scan a QR code or type a six-character room code and your old phone drives the mix on the main screen — or mirrors it — in real time.
-- **Installable and offline-ready.** A PWA manifest, an offline shell, fullscreen mode and a screen wake lock keep the deck on the desk where it belongs.
-- **Yours, and only yours.** No account, no cloud relay, no telemetry. The mix is saved in `localStorage` on your device and the weather is fetched straight from your browser.
+<p align="center">
+  <img src="docs/screenshots/site.png" alt="Cue landing page hero: the Cue wordmark, a one-line pitch, the 'Open the live deck' and 'github.com/N1tyamz/cue' buttons, and the start of the red poster." width="100%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/site-features.png" alt="Landing page: 'Everything your desk touches, within thumb reach.' with four feature cards — faders, pads, widgets and privacy." width="49%" />
+  <img src="docs/screenshots/site-steps.png" alt="Landing page: 'Three steps. About a minute.' — open the deck, add it to your home screen, make the desk yours." width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/site-cta.png" alt="Landing page call to action: 'Give the phone in your drawer a job.' on a red panel with 'Open the live deck' and 'Get the source' buttons." width="100%" />
+</p>
+<p align="center">
+  <sub>One page, one job: get the old phone onto the desk. Every link and line of copy lives in <a href="lib/site.ts"><code>lib/site.ts</code></a>.</sub>
+</p>
+
+## What&apos;s on the deck
+
+**Everything your desk touches, within thumb reach.**
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Faders that feel like hardware</b><br /><br />
+      Multitouch faders for four synthesized stems and master, with detents that buzz in your palm on Android phones and live level meters on every channel.
+    </td>
+    <td width="50%" valign="top">
+      <b>Pads for the boring stuff</b><br /><br />
+      Hold <b>Talk</b> to duck the mix, <b>Mute</b> the master, cycle the lamps or reset the whole thing with one thumb. Every pad makes a real change.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <b>Widgets that pull their weight</b><br /><br />
+      A live clock, weather for your city, a countdown timer and a stopwatch, plus lamps that warm the room behind the deck.
+    </td>
+    <td width="50%" valign="top">
+      <b>Yours, and only yours</b><br /><br />
+      Runs entirely in your browser. No account, no cloud relay, no telemetry. Syncs across open tabs and screens, installs as an app, MIT licensed.
+    </td>
+  </tr>
+</table>
+
+**A real four-stem mixer.** Vox, Drums, Bass and Synth are synthesized on-device with the Web Audio API, each with a multitouch fader, a live RMS level meter, and a shared master bus. Detent haptics buzz in your palm on Android.
+
+**Scenes.** Focus, Studio and Night presets snap every fader, the master level and the lamp glow to a useful mix in one tap.
+
+**Installable and offline-ready.** A PWA manifest, an offline shell, fullscreen mode and a screen wake lock keep the deck on the desk where it belongs.
+
+## Three steps. About a minute.
+
+No cables, no developer mode, no root. If it can open a browser, it can run Cue.
+
+| 01 — Open the deck | 02 — Add it to your home screen | 03 — Make the desk yours |
+| :--- | :--- | :--- |
+| Tap **Open the live deck** on any phone, tablet or computer. It runs in the browser — nothing to install, nothing to sign in to. | On Android Chrome, pick **Add to Home screen**. Cue gets its own icon and opens fullscreen, with no browser bars. | Drag the faders, hold **Talk** to duck the music, set the lamps and a timer. Your mix is saved on the device and mirrored to every screen. |
 
 ## Pairing, in one picture
 
@@ -103,9 +175,9 @@ Browsers only start audio after a gesture, so the deck opens behind a **Wake the
 
 ## Put it on the old phone
 
-1. Open the site&apos;s live deck and tap **Power on** — or open `/deck` directly on any phone, tablet or computer.
+1. Open the deck at `/deck` — on the main screen with the speakers and on the old phone or tablet. If you deployed the site, tap **Open the live deck**.
 2. In Chrome, pick **Add to Home screen**. Cue gets its own icon, opens fullscreen, and keeps the screen awake while it runs.
-3. On the main screen (the computer with the speakers), tap **Pair a device**, then scan the QR code or type the room code into the phone.
+3. On the main screen, tap **Pair a device**, then scan the QR code or type the room code into the phone.
 4. Drag faders, hold **Talk**, pick a scene — the mix stays mirrored on every screen in the room.
 
 The offline shell (`public/deck-sw.js`) registers in production builds. Everything else — the synth, the widgets, the mix — runs in the tab.
@@ -127,6 +199,8 @@ pnpm dev
 ```bash
 pnpm build && pnpm start   # production build, with the offline shell
 ```
+
+<a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FN1tyamz%2Fcue"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32" /></a>
 
 ## Project map
 
@@ -151,7 +225,7 @@ public/
   icons/                    app icons
 extras/share-card/          OG image and social post sources
 docs/screenshots/           screenshots used in this README
-.github/assets/             animated SVGs used in this README
+docs/assets/                animated banner and spectrum used in this README
 ```
 
 ## Built with
@@ -180,6 +254,6 @@ Issues and pull requests are welcome at [github.com/N1tyamz/cue](https://github.
 MIT — see [LICENSE](LICENSE). Use it, fork it, put it on your desk.
 
 <div align="center">
-  <img src=".github/assets/spectrum.svg" alt="" width="100%" />
+  <img src="docs/assets/spectrum.svg" alt="" width="100%" />
   <p><strong>Cue</strong> — the open-source control deck · <a href="https://github.com/N1tyamz/cue">github.com/N1tyamz/cue</a></p>
 </div>
