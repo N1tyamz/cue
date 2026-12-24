@@ -13,13 +13,13 @@ export const site = {
   deck: '/deck',
   deckMixer: '/deck?view=mixer',
   deckPads: '/deck?view=pads',
-  repoLabel: 'github.com/yourname/cue',
-  github: 'https://github.com/yourname/cue',
-  releases: 'https://github.com/yourname/cue/releases',
-  android: 'https://github.com/yourname/cue/releases/latest',
+  repoLabel: 'github.com/N1tyamz/cue',
+  github: 'https://github.com/N1tyamz/cue',
+  releases: 'https://github.com/N1tyamz/cue/releases',
+  android: 'https://github.com/N1tyamz/cue/releases/latest',
   demo: '/deck',
-  issues: 'https://github.com/yourname/cue/issues',
-  license: 'https://github.com/yourname/cue/blob/main/LICENSE',
+  issues: 'https://github.com/N1tyamz/cue/issues',
+  license: 'https://github.com/N1tyamz/cue/blob/main/LICENSE',
 }
 
 export const features: Array<{ icon: LucideIcon; title: string; body: string }> = [
