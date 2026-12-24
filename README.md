@@ -4,7 +4,7 @@
 
 <div align="center">
 
-[![GitHub stars](https://img.shields.io/github/stars/N1tyamz/cue?style=for-the-badge&labelColor=141312&color=d3261b&logo=github&logoColor=f4f0e8)](https://github.com/N1tyamz/cue/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/N1tyamz/cue?style=for-the-badge&labelColor=141312&color=d3261b&logo=github&logoColor=f4f0e8&cacheSeconds=3600)](https://github.com/N1tyamz/cue/stargazers)
 [![License: MIT](https://img.shields.io/badge/LICENSE-MIT-2ecf78?style=for-the-badge&labelColor=141312)](LICENSE)
 [![Next.js 16](https://img.shields.io/badge/NEXT.JS-16-f4f0e8?style=for-the-badge&labelColor=141312&logo=nextdotjs&logoColor=f4f0e8)](https://nextjs.org)
 [![Runs in your browser](https://img.shields.io/badge/RUNS%20IN%20YOUR%20BROWSER-f4c170?style=for-the-badge&labelColor=141312)](https://github.com/N1tyamz/cue)
