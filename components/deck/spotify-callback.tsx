@@ -4,7 +4,13 @@ import { useEffect, useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { LogoMark } from '@/components/logo'
 import { SpotifyMark } from '@/components/spotify-mark'
-import { announceSpotifyAuth, completeSpotifyAuth, configureSpotify } from '@/lib/spotify'
+import {
+  announceSpotifyAuth,
+  completeSpotifyAuth,
+  configureSpotify,
+  loadSpotifyClientId,
+  normalizeSpotifyClientId,
+} from '@/lib/spotify'
 
 type CallbackResult = { ok: boolean; message: string; returnTo: string }
 
@@ -19,13 +25,17 @@ let completion: Promise<CallbackResult> | null = null
 function completeOnce(code: string, state: string, error: string): Promise<CallbackResult> {
   if (completion) return completion
   completion = (async (): Promise<CallbackResult> => {
+    // Mirror the deck: a Client ID pasted on this browser is used when the
+    // deployment has none, and it lives in localStorage so the callback sees it too.
+    let serverId = ''
     try {
       const res = await fetch('/api/spotify/config', { cache: 'no-store' })
       const data = res.ok ? ((await res.json()) as { clientId?: unknown }) : null
-      configureSpotify(typeof data?.clientId === 'string' ? data.clientId : '')
+      serverId = normalizeSpotifyClientId(typeof data?.clientId === 'string' ? data.clientId : '') ?? ''
     } catch {
-      configureSpotify('')
+      serverId = ''
     }
+    configureSpotify(serverId || loadSpotifyClientId())
     const result = await completeSpotifyAuth({ code, state, error })
     if (result.ok) {
       return { ok: true, message: 'Spotify is connected.', returnTo: result.returnTo }
