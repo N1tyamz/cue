@@ -46,10 +46,18 @@ export function MixerView({ deck }: { deck: DeckController }) {
         />
       </div>
 
-      <p className="text-[13px] leading-relaxed text-cream/40">
-        Move a fader and the scene switches to Custom. Tap a scene on the Deck screen to snap
-        everything back.
-      </p>
+      {deck.source === 'spotify' ? (
+        <p className="text-[13px] leading-relaxed text-cream/40">
+          Spotify is the active music source: Master sets its volume, and Mute or Talk duck it.
+          The stem faders shape the Cue synth — switch back to Cue synth on the Deck screen to mix
+          them.
+        </p>
+      ) : (
+        <p className="text-[13px] leading-relaxed text-cream/40">
+          Move a fader and the scene switches to Custom. Tap a scene on the Deck screen to snap
+          everything back.
+        </p>
+      )}
     </div>
   )
 }

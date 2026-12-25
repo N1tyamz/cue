@@ -1,31 +1,22 @@
 'use client'
 
-import Image from 'next/image'
-import {
-  CloudSun,
-  Lightbulb,
-  Pause,
-  Play,
-  SkipBack,
-  SkipForward,
-  Timer,
-  type LucideIcon,
-} from 'lucide-react'
-import { LiveMeter } from '@/components/deck/live-meter'
+import { CloudSun, Lightbulb, Timer, type LucideIcon } from 'lucide-react'
+import { NowPlayingCard } from '@/components/deck/now-playing-card'
 import type { DeckView } from '@/components/deck/nav'
 import { useNow } from '@/components/deck/use-now'
 import type { DeckController } from '@/components/deck/use-deck'
 import { formatClock, type DeckWidgets } from '@/components/deck/use-widgets'
-import { SCENES, SCENE_META, STEMS, STEM_META } from '@/lib/deck-state'
+import { SCENES, SCENE_META } from '@/lib/deck-state'
 import { cn } from '@/lib/utils'
 
 type HomeViewProps = {
   deck: DeckController
   widgets: DeckWidgets
+  embed: boolean
   onNavigate: (view: DeckView) => void
 }
 
-export function HomeView({ deck, widgets, onNavigate }: HomeViewProps) {
+export function HomeView({ deck, widgets, embed, onNavigate }: HomeViewProps) {
   const { sync } = deck
   const now = useNow()
   const time = now
@@ -51,8 +42,6 @@ export function HomeView({ deck, widgets, onNavigate }: HomeViewProps) {
     : widgets.timer.done
       ? 'Timer done'
       : 'Timer'
-
-  const audible = sync.playing && !sync.muted
 
   return (
     <div className="mx-auto grid w-full max-w-5xl gap-5 lg:h-full lg:grid-cols-[1.04fr_0.96fr] lg:content-center">
@@ -115,92 +104,7 @@ export function HomeView({ deck, widgets, onNavigate }: HomeViewProps) {
         </div>
       </section>
 
-      <section className="flex flex-col rounded-[26px] border border-line bg-surface/80 p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Now playing
-          </p>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-cream/[0.04] px-2.5 py-1 text-[11px] font-medium leading-none text-cream/60">
-            <span
-              aria-hidden="true"
-              className={cn('size-1.5 rounded-full', audible ? 'bg-mint' : 'bg-cream/30')}
-            />
-            {audible ? 'Synthesized live' : sync.muted ? 'Muted' : 'Paused'}
-          </span>
-        </div>
-
-        <div className="mt-5 flex items-center gap-4">
-          <Image
-            src="/images/album-art.webp"
-            alt="Quiet Hours album art"
-            width={112}
-            height={112}
-            preload
-            className="size-24 shrink-0 rounded-[20px] object-cover sm:size-28"
-          />
-          <div className="min-w-0">
-            <p className="truncate text-lg font-semibold tracking-[-0.01em] sm:text-xl">
-              The Swan and the Moon
-            </p>
-            <p className="mt-1 truncate text-sm text-muted-foreground">Mara Voss · Quiet Hours</p>
-            <p className="mt-2 text-xs leading-none text-cream/40">4 stems · 92 BPM · A minor</p>
-          </div>
-        </div>
-
-        <div className="relative mt-6 h-1.5 overflow-hidden rounded-full bg-cream/10">
-          <LiveMeter
-            getLevel={() => deck.getMeter('master')}
-            className={cn(
-              'pointer-events-none absolute inset-y-0 left-0 rounded-full bg-brand',
-              !audible && 'opacity-0',
-            )}
-          />
-        </div>
-
-        <div className="mt-4 flex items-center justify-center gap-6">
-          <button
-            type="button"
-            onClick={() => deck.cycleScene(-1)}
-            aria-label="Previous scene"
-            className="grid size-11 place-items-center rounded-full text-cream/70 transition hover:bg-cream/[0.07] hover:text-cream"
-          >
-            <SkipBack className="size-5 fill-current" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={deck.togglePlay}
-            aria-label={sync.playing ? 'Pause music' : 'Play music'}
-            aria-pressed={sync.playing}
-            className="grid size-16 place-items-center rounded-full bg-cream text-ink shadow-[0_16px_30px_-12px_rgba(0,0,0,0.7)] transition hover:brightness-95 active:scale-95"
-          >
-            {sync.playing ? (
-              <Pause className="size-6 fill-current" aria-hidden="true" />
-            ) : (
-              <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={() => deck.cycleScene(1)}
-            aria-label="Next scene"
-            className="grid size-11 place-items-center rounded-full text-cream/70 transition hover:bg-cream/[0.07] hover:text-cream"
-          >
-            <SkipForward className="size-5 fill-current" aria-hidden="true" />
-          </button>
-        </div>
-
-        <div className="mt-6 grid grid-cols-4 gap-3">
-          {STEMS.map((stem) => (
-            <StemMeter
-              key={stem}
-              label={STEM_META[stem].label}
-              value={sync.levels[stem]}
-              getLevel={() => deck.getMeter(stem)}
-              silent={!audible}
-            />
-          ))}
-        </div>
-      </section>
+      <NowPlayingCard deck={deck} embed={embed} />
     </div>
   )
 }
@@ -241,37 +145,5 @@ function Tile({
         {label}
       </span>
     </button>
-  )
-}
-
-function StemMeter({
-  label,
-  value,
-  getLevel,
-  silent,
-}: {
-  label: string
-  value: number
-  getLevel: () => number
-  silent: boolean
-}) {
-  return (
-    <div className="min-w-0">
-      <div className="relative h-1.5 overflow-hidden rounded-full bg-cream/10">
-        <span
-          aria-hidden="true"
-          className="absolute inset-y-0 left-0 rounded-full bg-cream/25"
-          style={{ width: `${value * 100}%` }}
-        />
-        <LiveMeter
-          getLevel={getLevel}
-          className={cn(
-            'pointer-events-none absolute inset-y-0 left-0 rounded-full bg-cream',
-            silent && 'opacity-0',
-          )}
-        />
-      </div>
-      <p className="mt-1.5 truncate text-[11px] font-medium leading-none text-cream/45">{label}</p>
-    </div>
   )
 }

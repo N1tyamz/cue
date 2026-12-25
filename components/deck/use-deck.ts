@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useSpotify } from '@/components/deck/use-spotify'
 import { DeckAudio } from '@/lib/deck-audio'
 import {
   DEFAULT_SYNC_STATE,
@@ -23,7 +24,9 @@ import {
 const STORAGE_KEY = 'cue.deck.v1'
 const ROOM_KEY = 'cue.deck.room'
 const DEVICE_KEY = 'cue.deck.device'
+const SOURCE_KEY = 'cue.deck.source'
 
+export type MusicSource = 'synth' | 'spotify'
 export type SyncInfo = { online: boolean; devices: DeckDevice[] }
 export type EngineInfo = { state: string; sampleRate: number } | null
 export type DeckSession = { room: string; role: DeckRole }
@@ -88,6 +91,20 @@ export function useDeck({ embed, initialRoom }: { embed: boolean; initialRoom?: 
   const [syncInfo, setSyncInfo] = useState<SyncInfo>({ online: false, devices: [] })
   const [engine, setEngine] = useState<EngineInfo>(null)
   const [deviceId, setDeviceId] = useState('')
+
+  // The main device can play Spotify as its music source; remotes and the
+  // embedded landing demo stay on the synthesized loop.
+  const spotify = useSpotify({
+    enabled: !embed && initialRoom === undefined && session?.role !== 'remote',
+  })
+  const spotifyRef = useRef(spotify)
+  spotifyRef.current = spotify
+
+  const [sourcePref, setSourcePref] = useState<MusicSource | null>(null)
+  const source: MusicSource =
+    spotify.enabled && spotify.connected && sourcePref !== 'synth' ? 'spotify' : 'synth'
+  const sourceRef = useRef<MusicSource>(source)
+  sourceRef.current = source
 
   const audioRef = useRef<DeckAudio | null>(null)
   const deviceRef = useRef('')
@@ -317,7 +334,19 @@ export function useDeck({ embed, initialRoom }: { embed: boolean; initialRoom?: 
     }
   }, [hydrated, embed, session])
 
+  // Remember the chosen music source on the main device.
+  useEffect(() => {
+    if (embed) return
+    try {
+      const stored = window.localStorage.getItem(SOURCE_KEY)
+      if (stored === 'synth' || stored === 'spotify') setSourcePref(stored)
+    } catch {
+      // Storage can be unavailable in private windows; the source follows the connection.
+    }
+  }, [embed])
+
   // Mirror state into the audio engine (the main device owns the speakers).
+  // The synth is silenced while Spotify is the music source.
   useEffect(() => {
     const audio = audioRef.current
     if (!audio || !started) return
@@ -325,8 +354,59 @@ export function useDeck({ embed, initialRoom }: { embed: boolean; initialRoom?: 
     audio.setMaster(sync.master)
     audio.setMuted(sync.muted)
     audio.setDucked(ducking)
-    audio.setPlaying(sync.playing)
-  }, [sync, ducking, started])
+    audio.setPlaying(sync.playing && source === 'synth')
+  }, [sync, ducking, started, source])
+
+  // While Spotify is the source, sync.playing is the deck's play/pause intent.
+  const previousSourceRef = useRef<MusicSource>('synth')
+  useEffect(() => {
+    if (!started || source !== 'spotify' || !spotify.connected) return
+    if (previousSourceRef.current !== 'spotify') return
+    const desired = sync.playing
+    if (desired === spotify.playing) return
+    let cancelled = false
+    void spotify.setPlaying(desired).then((ok) => {
+      if (cancelled || ok) return
+      // The command failed (for example, nothing queued yet): follow Spotify's real state.
+      const actual = spotifyRef.current.playing
+      setSync((prev) => (prev.playing === actual ? prev : { ...prev, playing: actual }))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [sync.playing, source, started, spotify.connected, spotify.playing, spotify.setPlaying])
+
+  // Reflect Spotify's real state on the deck — entering the source, skipping from
+  // the Spotify app, or pausing on another device all land in sync.playing.
+  useEffect(() => {
+    if (source !== 'spotify') {
+      previousSourceRef.current = source
+      return
+    }
+    const entering = previousSourceRef.current !== 'spotify'
+    previousSourceRef.current = 'spotify'
+    if (!spotify.connected) return
+    if (!entering && spotify.pendingCommands > 0) return
+    const actual = spotify.playing
+    setSync((prev) => (prev.playing === actual ? prev : { ...prev, playing: actual }))
+  }, [source, spotify.connected, spotify.playing, spotify.pendingCommands])
+
+  // Deck volume, mute and Talk ducking follow the source to Spotify.
+  useEffect(() => {
+    if (!started || source !== 'spotify' || !spotify.connected) return
+    const volume = sync.muted ? 0 : sync.master * (ducking ? 0.22 : 1)
+    const id = setTimeout(() => spotify.setVolume(volume), 70)
+    return () => clearTimeout(id)
+  }, [
+    started,
+    source,
+    spotify.connected,
+    spotify.deviceId,
+    spotify.setVolume,
+    sync.muted,
+    sync.master,
+    ducking,
+  ])
 
   // Reflect the engine state in the widgets panel.
   useEffect(() => {
@@ -409,7 +489,8 @@ export function useDeck({ embed, initialRoom }: { embed: boolean; initialRoom?: 
     audio.setMaster(current.master)
     audio.setMuted(current.muted)
     audio.setDucked(ducking)
-    audio.setPlaying(current.playing)
+    audio.setPlaying(current.playing && sourceRef.current === 'synth')
+    spotifyRef.current.activate()
     setStarted(true)
     setEngine({ state: audio.state, sampleRate: audio.sampleRate })
   }, [ducking, embed, session])
@@ -527,6 +608,27 @@ export function useDeck({ embed, initialRoom }: { embed: boolean; initialRoom?: 
     commit((prev) => ({ ...prev, playing: !prev.playing }))
   }, [commit])
 
+  const setMusicSource = useCallback((next: MusicSource) => {
+    try {
+      window.localStorage.setItem(SOURCE_KEY, next)
+    } catch {
+      // Storage can be unavailable in private windows; the choice still holds for this session.
+    }
+    setSourcePref(next)
+    const current = spotifyRef.current
+    if (next === 'spotify') {
+      if (!current.connected) return
+      // Adopt what Spotify is actually doing instead of forcing playback.
+      setSync((prev) =>
+        prev.playing === current.playing ? prev : { ...prev, playing: current.playing },
+      )
+      return
+    }
+    // Leaving Spotify for the synth: stop Spotify so the two never play together.
+    if (current.connected && current.playing) void current.setPlaying(false)
+    setSync((prev) => (prev.playing ? prev : { ...prev, playing: true }))
+  }, [])
+
   const toggleMute = useCallback(() => {
     commit((prev) => ({ ...prev, muted: !prev.muted }))
   }, [commit])
@@ -563,6 +665,9 @@ export function useDeck({ embed, initialRoom }: { embed: boolean; initialRoom?: 
     session,
     joinError,
     deviceId,
+    source,
+    setMusicSource,
+    spotify,
     startFreshCode,
     joinRoom,
     leaveSession,

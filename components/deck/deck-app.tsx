@@ -233,7 +233,7 @@ export function DeckApp({ embed, initialView, initialRoom }: DeckAppProps) {
         >
           <div key={view} className="animate-rise h-full">
             {view === 'deck' && (
-              <HomeView deck={deck} widgets={widgets} onNavigate={setView} />
+              <HomeView deck={deck} widgets={widgets} embed={embed} onNavigate={setView} />
             )}
             {view === 'mixer' && <MixerView deck={deck} />}
             {view === 'pads' && <PadsView deck={deck} />}

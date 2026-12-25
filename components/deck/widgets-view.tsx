@@ -282,16 +282,26 @@ export function WidgetsView({ deck, widgets, embed }: WidgetsViewProps) {
             aria-hidden="true"
             className={cn(
               'size-1.5 rounded-full',
-              engine?.state === 'running' ? 'bg-mint' : 'bg-cream/30',
+              deck.source === 'spotify'
+                ? deck.spotify.playback.isPlaying
+                  ? 'bg-mint'
+                  : 'bg-cream/30'
+                : engine?.state === 'running'
+                  ? 'bg-mint'
+                  : 'bg-cream/30',
             )}
           />
-          {engine?.state === 'running'
-            ? `Web Audio live · ${Math.round(engine.sampleRate / 1000)} kHz`
-            : embed
-              ? 'Audio waits until you open the deck'
-              : deck.session?.role === 'remote'
-                ? 'Audio plays on the main device'
-                : 'Audio engine idle'}
+          {deck.source === 'spotify'
+            ? deck.spotify.playback.isPlaying
+              ? `Spotify live · ${deck.spotify.onThisDeck ? 'this deck' : (deck.spotify.playback.deviceName ?? 'remote device')}`
+              : 'Spotify paused'
+            : engine?.state === 'running'
+              ? `Web Audio live · ${Math.round(engine.sampleRate / 1000)} kHz`
+              : embed
+                ? 'Audio waits until you open the deck'
+                : deck.session?.role === 'remote'
+                  ? 'Audio plays on the main device'
+                  : 'Audio engine idle'}
         </span>
         {!embed && (
           <span>

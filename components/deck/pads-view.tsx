@@ -159,7 +159,11 @@ export function PadsView({ deck }: { deck: DeckController }) {
         <TogglePad
           icon={sync.playing ? Pause : Play}
           label="Music"
-          hint={sync.playing ? 'Playing · tap to pause' : 'Paused · tap to play'}
+          hint={
+            sync.playing
+              ? `${deck.source === 'spotify' ? 'Spotify' : 'Synth'} playing · tap to pause`
+              : 'Paused · tap to play'
+          }
           active={sync.playing && !sync.muted}
           onClick={deck.togglePlay}
         />
